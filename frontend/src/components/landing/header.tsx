@@ -1,4 +1,3 @@
-import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { type ReactNode } from "react";
 
@@ -60,16 +59,6 @@ export async function Header({
       </nav>
       {search && <div className="hidden w-40 sm:block lg:w-56">{search}</div>}
       <div className="hidden items-center gap-2 sm:flex">
-        <Button variant="ghost" size="sm" asChild>
-          <a
-            href={DELVE_GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <GitHubLogoIcon className="size-4" />
-          </a>
-        </Button>
         <Button
           size="sm"
           asChild

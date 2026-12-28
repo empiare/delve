@@ -11,10 +11,7 @@ export function HowItWorksSection({ t }: { t: LandingCopy }) {
   return (
     <section id="how-it-works" className="border-border scroll-mt-20 border-y">
       <div className="container-md mx-auto px-4 py-16 sm:py-20">
-        <p className="text-brand font-mono text-[11px] tracking-[0.18em] uppercase">
-          {t.howEyebrow}
-        </p>
-        <h2 className="mt-3 max-w-2xl font-serif text-3xl leading-tight sm:text-4xl md:text-5xl">
+        <h2 className="max-w-2xl font-serif text-3xl leading-tight sm:text-4xl md:text-5xl">
           {t.howTitle}
         </h2>
         <ol className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">

@@ -13,10 +13,7 @@ export function FeaturesSection({ t }: { t: LandingCopy }) {
       id="features"
       className="container-md mx-auto scroll-mt-20 px-4 py-16 sm:py-20"
     >
-      <p className="text-brand font-mono text-[11px] tracking-[0.18em] uppercase">
-        {t.featuresEyebrow}
-      </p>
-      <h2 className="mt-3 max-w-2xl font-serif text-3xl leading-tight sm:text-4xl md:text-5xl">
+      <h2 className="max-w-2xl font-serif text-3xl leading-tight sm:text-4xl md:text-5xl">
         {t.featuresTitle}
       </h2>
       <div className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
