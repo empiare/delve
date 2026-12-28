@@ -14,18 +14,15 @@ export function RememberSessionOption({
   const { t } = useI18n();
 
   return (
-    <label className="text-muted-foreground flex items-start gap-2 text-sm">
+    <label className="text-muted-foreground flex items-center gap-2 text-sm">
       <input
         type="checkbox"
         checked={checked}
         onChange={(event) => onCheckedChange(event.currentTarget.checked)}
-        className="border-input accent-brand mt-1 h-4 w-4 rounded"
+        className="border-input accent-brand h-4 w-4 rounded"
       />
-      <span>
-        <span className="text-foreground block font-medium">
-          {t.login.rememberMe}
-        </span>
-        <span>{t.login.rememberMeDescription}</span>
+      <span className="text-foreground font-medium">
+        {t.login.rememberMe}
       </span>
     </label>
   );
