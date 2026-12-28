@@ -21,9 +21,7 @@ export function RememberSessionOption({
         onChange={(event) => onCheckedChange(event.currentTarget.checked)}
         className="border-input accent-brand h-4 w-4 rounded"
       />
-      <span className="text-foreground font-medium">
-        {t.login.rememberMe}
-      </span>
+      <span className="text-foreground font-medium">{t.login.rememberMe}</span>
     </label>
   );
 }
