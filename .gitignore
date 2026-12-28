@@ -71,3 +71,7 @@ config.yaml.bak
 
 # Monocle agent-observability trace output (local file exporter)
 .monocle/
+
+# Local tooling artifacts
+.codegraph/
+.extensions_config.json.lock
