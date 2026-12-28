@@ -3,8 +3,7 @@
 **Deep research, on the record.** · 深度研究，落纸成文。
 
 Delve 是一个深度研究智能体：把一个提问变成一份带引用、可追溯的研究报告。
-它基于开源项目 [deer-flow](https://github.com/bytedance/deer-flow) v2.2.0（MIT）二次开发，
-重做了品牌与视觉——Editorial 研究报告刊风、淡青灰 / 深青灰双主题、朱砂红品牌色、中 / 英文一键切换。
+整体采用 Editorial 研究报告刊风、淡青灰 / 深青灰双主题与朱砂红品牌色，支持中 / 英文一键切换。
 
 ![Delve landing](assets/landing.png)
 
@@ -39,7 +38,7 @@ make docker-start   # 或 make dev 本地热更新
 
 浏览器打开 <http://localhost:2026>。
 
-## 改造说明：相对 deer-flow v2.2.0 改了什么
+## 主要改造
 
 - **品牌**：Delve 字标 + 徽记（墨底衬线 D + 朱砂短划）、Newsreader 衬线、页面文案品牌替换
 - **视觉**：landing 整页重写为 Editorial 研究报告刊风；登录 / 初始化页同款细线卡片；
@@ -49,7 +48,6 @@ make docker-start   # 或 make dev 本地热更新
 - **国际化**：默认中文，landing / 登录页一键切换中英文（写入 `locale` cookie）
 - **清理**：移除旧 landing 区块与 GitHub star 计数器、隐藏内置文档入口、重写本 README
 
-## License 与归属
+## License
 
-本项目按 **MIT License** 分发，原始版权声明保留在 [`LICENSE`](LICENSE)（Bytedance Ltd. and/or its affiliates / DeerFlow Authors）。
-基于 [bytedance/deer-flow](https://github.com/bytedance/deer-flow) v2.2.0 二次开发。
+本项目按 **MIT License** 分发，版权声明见 [`LICENSE`](LICENSE)。
