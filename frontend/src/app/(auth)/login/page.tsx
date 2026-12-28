@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useTheme } from "next-themes";
 import { useEffect, useContext, useState } from "react";
 
 import { RememberSessionOption } from "@/components/auth/remember-session-option";
+import { DelveMark } from "@/components/landing/delve-mark";
 import { Button } from "@/components/ui/button";
-import { FlickeringGrid } from "@/components/ui/flickering-grid";
 import { Input } from "@/components/ui/input";
 import { AuthDisabledContext, useAuth } from "@/core/auth/AuthProvider";
 import { isValidEmail } from "@/core/auth/email";
@@ -28,7 +27,6 @@ export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated } = useAuth();
-  const { theme, resolvedTheme } = useTheme();
   const { t } = useI18n();
 
   const [email, setEmail] = useState("");
@@ -242,21 +240,18 @@ export default function LoginPage() {
     );
   }
 
-  const actualTheme = theme === "system" ? resolvedTheme : theme;
-
   return (
-    <div className="bg-background relative flex min-h-screen items-center justify-center overflow-x-hidden overflow-y-auto">
-      <FlickeringGrid
-        className="absolute inset-0 z-0 mask-[url(/images/deer.svg)] mask-size-[100vw] mask-center mask-no-repeat md:mask-size-[72vh]"
-        squareSize={4}
-        gridGap={4}
-        color={actualTheme === "dark" ? "white" : "black"}
-        maxOpacity={0.3}
-        flickerChance={0.25}
-      />
-      <div className="border-border/20 bg-background/5 w-full max-w-md space-y-6 rounded-3xl border p-8 backdrop-blur-sm">
+    <div className="bg-background relative flex min-h-screen items-center justify-center overflow-x-hidden overflow-y-auto px-4">
+      <div className="border-border bg-card w-full max-w-md space-y-6 rounded-sm border p-8 shadow-sm">
+        <div className="border-foreground/80 text-muted-foreground flex items-center justify-between border-b-2 pb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
+          <span>DELVE — RESEARCH JOURNAL</span>
+          <span className="text-brand">EST. 2026</span>
+        </div>
         <div className="text-center">
-          <h1 className="text-foreground font-serif text-3xl">DeerFlow</h1>
+          <h1 className="text-foreground flex items-center justify-center gap-2 font-serif text-3xl">
+            <DelveMark className="size-6" />
+            Delve
+          </h1>
           <p className="text-muted-foreground mt-2">
             {isLogin ? t.login.signInTitle : t.login.createAccountTitle}
           </p>
@@ -291,14 +286,14 @@ export default function LoginPage() {
         )}
 
         {systemNeedsAdminSetup && (
-          <div className="border-l-2 border-blue-500 ps-3 text-sm">
+          <div className="border-brand border-l-2 ps-3 text-sm">
             <p className="font-medium">{t.login.adminSetupRequiredTitle}</p>
             <p className="text-muted-foreground mt-1">
               {t.login.adminSetupRequiredDescription}
             </p>
             <Link
               href="/setup"
-              className="mt-2 inline-block font-medium text-blue-500 hover:underline"
+              className="text-brand mt-2 inline-block font-medium hover:underline"
             >
               {t.login.createAdminAccount}
             </Link>
@@ -395,7 +390,7 @@ export default function LoginPage() {
                 setError("");
                 setShowSsoHint(false);
               }}
-              className="text-blue-500 hover:underline"
+              className="text-brand hover:underline"
             >
               {isLogin ? t.login.noAccountSignUp : t.login.haveAccountSignIn}
             </button>
