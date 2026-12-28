@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { RememberSessionOption } from "@/components/auth/remember-session-option";
 import { DelveMark } from "@/components/landing/delve-mark";
+import { LocaleToggle } from "@/components/landing/locale-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getCsrfHeaders } from "@/core/api/fetcher";
@@ -23,7 +24,7 @@ type SetupMode = "loading" | "init_admin" | "change_password" | "unavailable";
 export default function SetupPage() {
   const router = useRouter();
   const { user, isAuthenticated } = useAuth();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [mode, setMode] = useState<SetupMode>("loading");
   const [setupStatusAttempt, setSetupStatusAttempt] = useState(0);
 
@@ -230,7 +231,8 @@ export default function SetupPage() {
   // ── Admin initialization form ──────────────────────────────────────
   if (mode === "init_admin") {
     return (
-      <div className="bg-background flex min-h-screen items-center justify-center px-4">
+      <div className="bg-background relative flex min-h-screen items-center justify-center px-4">
+        <LocaleToggle locale={locale} className="absolute top-4 right-4 z-10" />
         <div className="border-border bg-card w-full max-w-md space-y-6 rounded-sm border p-8 shadow-sm">
           <div className="border-foreground/80 text-muted-foreground flex items-center justify-between border-b-2 pb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
             <span>DELVE — RESEARCH JOURNAL</span>
@@ -304,7 +306,8 @@ export default function SetupPage() {
 
   // ── Change-password form (needs_setup after login) ─────────────────
   return (
-    <div className="bg-background flex min-h-screen items-center justify-center px-4">
+    <div className="bg-background relative flex min-h-screen items-center justify-center px-4">
+      <LocaleToggle locale={locale} className="absolute top-4 right-4 z-10" />
       <div className="border-border bg-card w-full max-w-md space-y-6 rounded-sm border p-8 shadow-sm">
         <div className="border-foreground/80 text-muted-foreground flex items-center justify-between border-b-2 pb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
           <span>DELVE — RESEARCH JOURNAL</span>

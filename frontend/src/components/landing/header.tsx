@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 import { DelveMark } from "./delve-mark";
 import { DELVE_GITHUB_URL } from "./links";
+import { LocaleToggle } from "./locale-toggle";
 import { MobileNav } from "./mobile-nav";
 
 export type HeaderProps = {
@@ -25,7 +26,7 @@ export async function Header({
   locale,
   search,
 }: HeaderProps) {
-  const { t } = await getI18n(locale ?? DEFAULT_LOCALE);
+  const { locale: resolvedLocale, t } = await getI18n(locale ?? DEFAULT_LOCALE);
   const landing = t.home.landing;
   return (
     <header
@@ -77,6 +78,7 @@ export async function Header({
           <Link href="/workspace">{landing.openWorkspace}</Link>
         </Button>
       </div>
+      <LocaleToggle locale={resolvedLocale} />
       <MobileNav
         links={[
           { href: "/#features", label: landing.navFeatures },

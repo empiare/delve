@@ -6,6 +6,7 @@ import { useEffect, useContext, useState } from "react";
 
 import { RememberSessionOption } from "@/components/auth/remember-session-option";
 import { DelveMark } from "@/components/landing/delve-mark";
+import { LocaleToggle } from "@/components/landing/locale-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthDisabledContext, useAuth } from "@/core/auth/AuthProvider";
@@ -27,7 +28,7 @@ export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated } = useAuth();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -242,6 +243,7 @@ export default function LoginPage() {
 
   return (
     <div className="bg-background relative flex min-h-screen items-center justify-center overflow-x-hidden overflow-y-auto px-4">
+      <LocaleToggle locale={locale} className="absolute top-4 right-4 z-10" />
       <div className="border-border bg-card w-full max-w-md space-y-6 rounded-sm border p-8 shadow-sm">
         <div className="border-foreground/80 text-muted-foreground flex items-center justify-between border-b-2 pb-2 font-mono text-[10px] tracking-[0.18em] uppercase">
           <span>DELVE — RESEARCH JOURNAL</span>
