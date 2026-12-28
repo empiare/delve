@@ -19,32 +19,40 @@ The app has three surfaces that share one token set:
 
 Colors are shadcn-style semantic tokens in OKLCH, defined on `:root` and `.dark`
 in `globals.css` and exposed to Tailwind through `@theme inline`
-(`bg-background`, `text-muted-foreground`, `border-border`, ...).
+(`bg-background`, `text-muted-foreground`, `border-border`, ...). The JS-side
+mirror of these tokens (canvas, charts, `<meta name="theme-color">`, …) lives
+in `src/core/theme/delve.ts` — import `cssToken("brand")` from there for
+`var(--brand)`, and keep both files in sync when changing the palette.
 
-- **Neutrals carry a warm tint.** Light surfaces use hue 87.47 at chroma 0.0098
-  (paper, not pure white). Dark surfaces use hue 106.64 at chroma 0.0036.
-- **Primary is pure black in light mode and pure white in dark mode.** There is
-  no brand hue; contrast does the work.
-- **The only chromatic UI color is the focus ring** (`--ring`, blue at hue 255)
-  plus `--destructive` (red). Charts use `--chart-1..5`.
+- **Neutrals carry a cool cyan-gray tint** (hue 200–210, low chroma): the Delve
+  theme. Light surfaces use `oklch(0.965 0.015 200)`; dark surfaces use
+  `oklch(0.29 0.015 210)`.
+- **Primary is the Delve vermilion brand red** (`--brand`, light
+  `oklch(0.55 0.19 28)` / dark `oklch(0.68 0.17 30)`).
+- **Beyond brand red, the only chromatic UI colors are `--destructive`** and the
+  chart series `--chart-1..5`.
 
 | Token                  | Light                        | Dark                                 | Use                                 |
 | ---------------------- | ---------------------------- | ------------------------------------ | ----------------------------------- |
-| `--background`         | `oklch(0.9855 0.0098 87.47)` | `oklch(0.24 0.0036 106.64)`          | Page                                |
-| `--foreground`         | `oklch(0.145 0 0)`           | `oklch(0.985 0 0)`                   | Body text                           |
-| `--card` / `--popover` | `oklch(1 0.0098 87.47)`      | `oklch(0.238 / 0.205 0.0036 106.64)` | Raised surfaces, menus, popovers    |
-| `--primary`            | `oklch(0 0 0)`               | `oklch(1 0 0)`                       | Primary buttons, strongest emphasis |
-| `--secondary`          | `oklch(0.9455 0.0098 87.47)` | `oklch(0.3 0.0036 106.64)`           | Secondary buttons, input fills      |
-| `--muted-foreground`   | `oklch(0.556 0 0)`           | `oklch(0.708 0 0)`                   | Secondary text, captions            |
-| `--accent`             | `oklch(0.94 0.0098 87.47)`   | `oklch(0.32 0.0036 106.64)`          | Hover and active rows               |
-| `--border` / `--input` | `oklch(0.922 / 0.88 ...)`    | `oklch(1 0 0 / 10% / 15%)`           | Hairlines, field borders            |
-| `--ring`               | `oklch(0.58 0.18 255)`       | `oklch(0.74 0.16 255)`               | Focus outlines                      |
-| `--destructive`        | `oklch(0.577 0.245 27.3)`    | `oklch(0.704 0.191 22.2)`            | Errors, delete                      |
+| `--background`         | `oklch(0.965 0.015 200)`     | `oklch(0.29 0.015 210)`              | Page                                |
+| `--foreground`         | `oklch(0.18 0.008 220)`      | `oklch(0.95 0.006 200)`              | Body text                           |
+| `--card` / `--popover` | `oklch(0.985 0.008 200)`     | `oklch(0.32 / 0.31 0.015 210)`       | Raised surfaces, menus, popovers    |
+| `--primary`            | `oklch(0.55 0.19 28)`        | `oklch(0.68 0.17 30)`                | Primary buttons, strongest emphasis |
+| `--secondary`          | `oklch(0.94 0.015 200)`      | `oklch(0.36 0.015 210)`              | Secondary buttons, input fills      |
+| `--muted-foreground`   | `oklch(0.5 0.01 210)`        | `oklch(0.75 0.01 200)`               | Secondary text, captions            |
+| `--accent`             | `oklch(0.93 0.015 200)`      | `oklch(0.38 0.015 210)`              | Hover and active rows               |
+| `--border` / `--input` | `oklch(0.89 / 0.86 0.012 200)` | `oklch(1 0 0 / 14% / 20%)`         | Hairlines, field borders            |
+| `--ring`               | `oklch(0.55 0.19 28)`        | `oklch(0.68 0.17 30)`                | Focus outlines                      |
+| `--destructive`        | `oklch(0.577 0.245 27.325)`  | `oklch(0.704 0.191 22.216)`          | Errors, delete                      |
+| `--brand`              | `oklch(0.55 0.19 28)`        | `oklch(0.68 0.17 30)`                | Brand moments: landing, auth, section numerals, CTAs |
+| `--brand-foreground`   | `oklch(0.99 0 0)`            | `oklch(0.16 0.01 210)`               | Text on `--brand`                   |
 
 Rules:
 
 - Use semantic tokens, never raw hex or Tailwind palette colors, in app and docs
   UI. Exceptions that exist today are listed under **Known exceptions**.
+- `--brand` is reserved for brand moments (landing, auth, section numerals, link
+  hover, CTA emphasis); workspace controls use `--primary`.
 - Tints are `color-mix(in oklch, var(--token) N%, transparent)` or Tailwind
   opacity modifiers (`bg-secondary/60`), so they follow the theme.
 - Theme switching is `next-themes` with `attribute="class"` and system default.
