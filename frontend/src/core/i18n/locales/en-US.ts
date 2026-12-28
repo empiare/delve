@@ -305,6 +305,47 @@ export const enUS: Translations = {
     searchNoResults: "No results. Try fewer or different words.",
     searchLoadFailed: "Search is unavailable right now.",
     searchLoading: "Loading…",
+    landing: {
+      navFeatures: "Features",
+      navHowItWorks: "How it works",
+      openWorkspace: "Open workspace",
+      heroEyebrow: "DELVE — RESEARCH JOURNAL · VOL. 01",
+      heroTitleLead: "Deep research,",
+      heroTitleAccent: "on the record.",
+      heroSubtitle:
+        "Delve turns a question into a finished research report — planning, searching, reading and writing in a thread-isolated sandbox, with every claim on the record.",
+      heroHowItWorksCta: "How it works",
+      specimenLabel: "SPECIMEN — RESEARCH REPORT",
+      specimenTitle: "The Quiet Shift in On-Device Inference",
+      specimenMeta: "PREPARED BY DELVE · 14 SOURCES · 6 MIN READ",
+      specimenAbstract:
+        "Every major platform shipped an on-device model this year. The papers agree on the what, and disagree on the why.",
+      specimenFindingLabel: "FINDING 01",
+      specimenBody:
+        "Open-weight models under 8B parameters now match last year's frontier on summarization and retrieval, at a fraction of the inference cost. The bottleneck has moved from capability to distribution.",
+      specimenCaption: "Fig. 1 — a sample report, set in type.",
+      featuresEyebrow: "FEATURES",
+      featuresTitle: "Built for the long question.",
+      feature1Title: "Deep research pipeline",
+      feature1Body:
+        "A planner breaks the question into subtasks, delegates to subagents, searches the web and your knowledge base, then synthesizes one report with traceable citations.",
+      feature2Title: "Skills, tools & MCP",
+      feature2Body:
+        "Composable skills and MCP plugins extend what Delve can do — from slide decks and webpages to your own private workflows.",
+      feature3Title: "Thread-isolated sandbox",
+      feature3Body:
+        "Every thread runs in its own sandbox: code executes, files persist, artifacts are collected — isolated from every other conversation.",
+      howEyebrow: "HOW IT WORKS",
+      howTitle: "Question in. Report out.",
+      step1Title: "Ask",
+      step1Body: "Start a thread with a question, a goal, or a whole brief.",
+      step2Title: "Investigate",
+      step2Body:
+        "Delve plans, delegates, searches and reads — in parallel, in the sandbox.",
+      step3Title: "Publish",
+      step3Body:
+        "A structured report with citations, artifacts and everything it read.",
+    },
   },
 
   // Welcome

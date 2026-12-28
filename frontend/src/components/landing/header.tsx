@@ -5,11 +5,11 @@ import { type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_LOCALE, type Locale } from "@/core/i18n/locale";
 import { getI18n } from "@/core/i18n/server";
-import { env } from "@/env";
 import { cn } from "@/lib/utils";
 
+import { DelveMark } from "./delve-mark";
+import { DELVE_GITHUB_URL } from "./links";
 import { MobileNav } from "./mobile-nav";
-import { StarCounter } from "./star-counter";
 
 export type HeaderProps = {
   className?: string;
@@ -25,74 +25,68 @@ export async function Header({
   locale,
   search,
 }: HeaderProps) {
-  const isExternalHome = !homeURL;
-  const { locale: resolvedLocale, t } = await getI18n(locale ?? DEFAULT_LOCALE);
-  const lang = resolvedLocale.substring(0, 2);
+  const { t } = await getI18n(locale ?? DEFAULT_LOCALE);
+  const landing = t.home.landing;
   return (
     <header
       className={cn(
-        "container-md fixed top-0 right-0 left-0 z-20 mx-auto flex h-16 items-center justify-between gap-3 px-4 backdrop-blur-xs",
+        "container-md bg-background/85 fixed top-0 right-0 left-0 z-20 mx-auto flex h-16 items-center justify-between gap-3 px-4 backdrop-blur-xs",
         className,
       )}
     >
       <div className="flex min-w-0 items-center gap-6">
-        <a
-          href={homeURL ?? "https://github.com/bytedance/deer-flow"}
-          target={isExternalHome ? "_blank" : "_self"}
-          rel={isExternalHome ? "noopener noreferrer" : undefined}
-          className="font-serif text-xl whitespace-nowrap"
-        >
-          DeerFlow
-        </a>
-      </div>
-      <nav className="ml-auto hidden items-center gap-5 text-sm font-medium sm:flex md:mr-8 md:gap-8">
         <Link
-          href={`/${lang}/docs`}
+          href={homeURL ?? "/"}
+          className="flex items-center gap-2 whitespace-nowrap"
+        >
+          <DelveMark className="size-5" />
+          <span className="font-serif text-xl leading-none">Delve</span>
+        </Link>
+      </div>
+      <nav className="ml-auto hidden items-center gap-6 text-sm font-medium sm:flex md:gap-8">
+        <Link
+          href="/#features"
           className="text-secondary-foreground hover:text-foreground transition-colors"
         >
-          {t.home.docs}
+          {landing.navFeatures}
         </Link>
         <Link
-          href="/blog/posts"
+          href="/#how-it-works"
           className="text-secondary-foreground hover:text-foreground transition-colors"
         >
-          {t.home.blog}
+          {landing.navHowItWorks}
         </Link>
       </nav>
       {search && <div className="hidden w-40 sm:block lg:w-56">{search}</div>}
-      <div className="relative">
-        <div
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full rounded-full opacity-30 blur-2xl"
-          style={{
-            background: "linear-gradient(90deg, #ff80b5 0%, #9089fc 100%)",
-            filter: "blur(16px)",
-          }}
-        />
-        <Button
-          variant="outline"
-          size="sm"
-          asChild
-          className="group relative z-10"
-        >
+      <div className="hidden items-center gap-2 sm:flex">
+        <Button variant="ghost" size="sm" asChild>
           <a
-            href="https://github.com/bytedance/deer-flow"
+            href={DELVE_GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
           >
             <GitHubLogoIcon className="size-4" />
-            <span className="hidden sm:inline">Star on GitHub</span>
-            {env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY === "true" && <StarCounter />}
           </a>
+        </Button>
+        <Button
+          size="sm"
+          asChild
+          className="bg-brand text-brand-foreground hover:bg-brand/90"
+        >
+          <Link href="/workspace">{landing.openWorkspace}</Link>
         </Button>
       </div>
       <MobileNav
         links={[
-          { href: `/${lang}/docs`, label: t.home.docs },
-          { href: "/blog/posts", label: t.home.blog },
+          { href: "/#features", label: landing.navFeatures },
+          { href: "/#how-it-works", label: landing.navHowItWorks },
+          { href: "/workspace", label: landing.openWorkspace },
+          { href: DELVE_GITHUB_URL, label: "GitHub" },
         ]}
         search={search}
       />
-      <hr className="from-border/0 via-border/70 to-border/0 absolute top-16 right-0 left-0 z-10 m-0 h-px w-full border-none bg-linear-to-r" />
+      <hr className="border-border absolute top-16 right-0 left-0 z-10 m-0 h-px w-full border-0 border-t" />
     </header>
   );
 }

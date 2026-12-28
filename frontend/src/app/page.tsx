@@ -1,24 +1,21 @@
+import { FeaturesSection } from "@/components/landing/features-section";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
-import { CaseStudySection } from "@/components/landing/sections/case-study-section";
-import { CommunitySection } from "@/components/landing/sections/community-section";
-import { SandboxSection } from "@/components/landing/sections/sandbox-section";
-import { SkillsSection } from "@/components/landing/sections/skills-section";
-import { WhatsNewSection } from "@/components/landing/sections/whats-new-section";
+import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 import { DEFAULT_LOCALE } from "@/core/i18n/locale";
+import { getI18n } from "@/core/i18n/server";
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const { t } = await getI18n(DEFAULT_LOCALE);
+  const landing = t.home.landing;
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#0a0a0a]">
+    <div className="bg-background text-foreground min-h-screen w-full overflow-x-clip">
       <Header locale={DEFAULT_LOCALE} />
       <main className="flex w-full flex-col">
-        <Hero />
-        <CaseStudySection />
-        <SkillsSection />
-        <SandboxSection />
-        <WhatsNewSection />
-        <CommunitySection />
+        <Hero t={landing} />
+        <FeaturesSection t={landing} />
+        <HowItWorksSection t={landing} />
       </main>
       <Footer />
     </div>

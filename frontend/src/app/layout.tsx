@@ -1,14 +1,33 @@
 import "@/styles/globals.css";
 
 import { type Metadata } from "next";
+import localFont from "next/font/local";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { ArtifactDraftsProvider } from "@/core/artifacts/draft-context";
 import { DEFAULT_LOCALE } from "@/core/i18n/locale";
 
+const newsreader = localFont({
+  src: [
+    {
+      path: "../fonts/Newsreader-latin.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+    {
+      path: "../fonts/Newsreader-italic-latin.woff2",
+      weight: "200 800",
+      style: "italic",
+    },
+  ],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "DeerFlow",
-  description: "A LangChain-based framework for building super agents.",
+  title: "Delve",
+  description:
+    "Deep research, on the record. Delve turns a question into a finished, cited research report.",
 };
 
 export default function RootLayout({
@@ -17,6 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang={DEFAULT_LOCALE}
+      className={newsreader.variable}
       suppressContentEditableWarning
       suppressHydrationWarning
     >

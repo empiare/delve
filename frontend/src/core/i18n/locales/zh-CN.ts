@@ -290,6 +290,45 @@ export const zhCN: Translations = {
     searchNoResults: "未找到结果，请尝试更少或不同的关键词。",
     searchLoadFailed: "搜索暂时不可用。",
     searchLoading: "加载中…",
+    landing: {
+      navFeatures: "功能",
+      navHowItWorks: "工作方式",
+      openWorkspace: "进入工作台",
+      heroEyebrow: "DELVE — 研究报告 · 第 01 期",
+      heroTitleLead: "深度研究，",
+      heroTitleAccent: "落纸成文。",
+      heroSubtitle:
+        "Delve 把一个提问变成一份完整的研究报告——规划、检索、阅读、写作都在线程隔离的沙箱里完成，每个结论都有据可查。",
+      heroHowItWorksCta: "看看怎么工作",
+      specimenLabel: "样本 — 研究报告",
+      specimenTitle: "端侧推理的静悄悄变局",
+      specimenMeta: "DELVE 出品 · 14 个来源 · 阅读约 6 分钟",
+      specimenAbstract:
+        "今年，每家主要平台都发布了端侧模型。论文们对「发生了什么」看法一致，对「为什么」各执一词。",
+      specimenFindingLabel: "发现 01",
+      specimenBody:
+        "8B 参数以下的开源权重模型，在摘要与检索任务上已追平去年的一线水平，而推理成本只占其一小部分。瓶颈已从能力转移到分发。",
+      specimenCaption: "图 1 — 一份样本报告，以刊印排版呈现。",
+      featuresEyebrow: "功能",
+      featuresTitle: "为长问题而生。",
+      feature1Title: "深度研究流水线",
+      feature1Body:
+        "规划器把问题拆成子任务，委派给子代理，检索网页与知识库，最后汇总成一份可追溯引用的报告。",
+      feature2Title: "技能、工具与 MCP",
+      feature2Body:
+        "可组合的技能与 MCP 插件扩展 Delve 的能力——从幻灯片、网页到你自己的私有工作流。",
+      feature3Title: "线程隔离沙箱",
+      feature3Body:
+        "每个线程都有自己的沙箱：代码可执行、文件可留存、产物可收集——与其他对话互不干扰。",
+      howEyebrow: "工作方式",
+      howTitle: "提问进来，报告出去。",
+      step1Title: "提问",
+      step1Body: "开一个线程，丢进一个问题、一个目标或一整份任务书。",
+      step2Title: "调研",
+      step2Body: "Delve 规划、委派、检索、阅读——并行进行，全程在沙箱里。",
+      step3Title: "成稿",
+      step3Body: "一份带引用、带产物、带完整阅读轨迹的结构化报告。",
+    },
   },
 
   // Welcome

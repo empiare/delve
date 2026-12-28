@@ -220,6 +220,39 @@ export interface Translations {
     searchNoResults: string;
     searchLoadFailed: string;
     searchLoading: string;
+    landing: {
+      navFeatures: string;
+      navHowItWorks: string;
+      openWorkspace: string;
+      heroEyebrow: string;
+      heroTitleLead: string;
+      heroTitleAccent: string;
+      heroSubtitle: string;
+      heroHowItWorksCta: string;
+      specimenLabel: string;
+      specimenTitle: string;
+      specimenMeta: string;
+      specimenAbstract: string;
+      specimenFindingLabel: string;
+      specimenBody: string;
+      specimenCaption: string;
+      featuresEyebrow: string;
+      featuresTitle: string;
+      feature1Title: string;
+      feature1Body: string;
+      feature2Title: string;
+      feature2Body: string;
+      feature3Title: string;
+      feature3Body: string;
+      howEyebrow: string;
+      howTitle: string;
+      step1Title: string;
+      step1Body: string;
+      step2Title: string;
+      step2Body: string;
+      step3Title: string;
+      step3Body: string;
+    };
   };
 
   // Welcome
