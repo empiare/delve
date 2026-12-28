@@ -1,69 +1,36 @@
 /**
- * About DeerFlow markdown content. Inlined to avoid raw-loader dependency
+ * About Delve markdown content. Inlined to avoid raw-loader dependency
  * (Turbopack cannot resolve raw-loader for .md imports).
  */
 import { APP_VERSION } from "@/version";
 
-export const aboutMarkdown = `# 🦌 [About DeerFlow ${APP_VERSION}](https://github.com/bytedance/deer-flow)
+export const aboutMarkdown = `# Delve ${APP_VERSION}
 
-> **From Open Source, Back to Open Source**
+> **Deep research, on the record.** · 深度研究，落纸成文。
 
-DeerFlow (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is an open-source **super agent harness** that orchestrates **sub-agents**, **memory**, and **sandboxes** to do almost anything — powered by **extensible skills**.
-
----
-
-## 🚀 Core Features
-
-* **Skills & Tools**: With built-in and extensible skills and tools, DeerFlow can do almost anything.
-* **Sub-Agents**: Sub-Agents help the main agent to do the tasks that are too complex to be done by the main agent.
-* **Sandbox & File System**: Safely execute code and manipulate files in the sandbox.
-* **Context Engineering**: Isolated sub-agent context, summarization to keep the context window sharp.
-* **Long-Term Memory**: Keep recording the user's profile, top of mind, and conversation history.
+Delve 是一个深度研究智能体：把一个提问变成一份带引用、可追溯的研究报告。
+基于开源项目 [deer-flow](https://github.com/bytedance/deer-flow) v2.2.0（MIT License）二次开发。
 
 ---
 
-## 🌟 GitHub Repository
+## 核心能力
 
-![Star History Chart](https://api.star-history.com/svg?repos=bytedance/deer-flow&type=Date)
-
-Explore DeerFlow on GitHub: [github.com/bytedance/deer-flow](https://github.com/bytedance/deer-flow)
-
-## 🌐 Official Website
-
-Visit the official website of DeerFlow: [deerflow.tech](https://deerflow.tech/)
-
-## 📧 Support
-
-If you have any questions or need help, please contact us at [support@deerflow.tech](mailto:support@deerflow.tech).
+* **深度研究流水线**：规划拆解、子代理并行检索、汇总成稿，引用可追溯。
+* **技能与工具**：内置与自定义 skills、MCP 插件扩展能力。
+* **线程隔离沙箱**：代码可执行、文件可留存、产物可收集。
+* **上下文工程**：子代理上下文隔离、摘要压缩、长期记忆。
 
 ---
 
-## 📜 License
+## License
 
-DeerFlow is proudly open source and distributed under the **MIT License**.
+Delve 基于 deer-flow 二次开发，按 **MIT License** 分发。
+原版权归 Bytedance Ltd. and/or its affiliates 及 DeerFlow Authors 所有，详见仓库根目录 \`LICENSE\`。
 
 ---
 
-## 🙌 Acknowledgments
+## 致谢
 
-We extend our heartfelt gratitude to the open source projects and contributors who have made DeerFlow a reality. We truly stand on the shoulders of giants.
-
-### Core Frameworks
-- **[LangChain](https://github.com/langchain-ai/langchain)**: A phenomenal framework that powers our LLM interactions and chains.
-- **[LangGraph](https://github.com/langchain-ai/langgraph)**: Enabling sophisticated multi-agent orchestration.
-- **[Next.js](https://nextjs.org/)**: A cutting-edge framework for building web applications.
-
-### UI Libraries
-- **[Shadcn](https://ui.shadcn.com/)**: Minimalistic components that power our UI.
-- **[SToneX](https://github.com/stonexer)**: For his invaluable contribution to token-by-token visual effects.
-
-These outstanding projects form the backbone of DeerFlow and exemplify the transformative power of open source collaboration.
-
-### Special Thanks
-Finally, we want to express our heartfelt gratitude to the core authors of DeerFlow 1.0 and 2.0:
-
-- **[Daniel Walnut](https://github.com/hetaoBackend/)**
-- **[Henry Li](https://github.com/magiccube/)**
-
-Without their vision, passion and dedication, \`DeerFlow\` would not be what it is today.
+感谢 [deer-flow](https://github.com/bytedance/deer-flow) 原作者 [Daniel Walnut](https://github.com/hetaoBackend/)、[Henry Li](https://github.com/magiccube/) 及所有上游贡献者；
+本项目的 agent 运行时与网关来自上游 deer-flow 2.2.0。
 `;

@@ -1,55 +1,29 @@
-# 🦌 [About DeerFlow 2.0](https://github.com/bytedance/deer-flow)
+# Delve
 
-> **From Open Source, Back to Open Source**
+> **Deep research, on the record.** · 深度研究，落纸成文。
 
-**DeerFlow** (**D**eep **E**xploration and **E**fficient **R**esearch **Flow**) is a community-driven SuperAgent harness that researches, codes, and creates.
-With the help of sandboxes, memories, tools and skills, it handles
-different levels of tasks that could take minutes to hours.
-
----
-
-## 🌟 GitHub Repository
-
-Explore DeerFlow on GitHub: [github.com/bytedance/deer-flow](https://github.com/bytedance/deer-flow)
-
-## 🌐 Official Website
-
-Visit the official website of DeerFlow: [deerflow.tech](https://deerflow.tech/)
-
-## 📧 Support
-
-If you have any questions or need help, please contact us at [support@deerflow.tech](mailto:support@deerflow.tech).
+Delve 是一个深度研究智能体：把一个提问变成一份带引用、可追溯的研究报告。
+基于开源项目 [deer-flow](https://github.com/bytedance/deer-flow) v2.2.0（MIT License）二次开发。
 
 ---
 
-## 📜 License
+## 核心能力
 
-DeerFlow is proudly open source and distributed under the **MIT License**.
+* **深度研究流水线**：规划拆解、子代理并行检索、汇总成稿，引用可追溯。
+* **技能与工具**：内置与自定义 skills、MCP 插件扩展能力。
+* **线程隔离沙箱**：代码可执行、文件可留存、产物可收集。
+* **上下文工程**：子代理上下文隔离、摘要压缩、长期记忆。
 
 ---
 
-## 🙌 Acknowledgments
+## License
 
-We extend our heartfelt gratitude to the open source projects and contributors who have made DeerFlow a reality. We truly stand on the shoulders of giants.
+Delve 基于 deer-flow 二次开发，按 **MIT License** 分发。
+原版权归 Bytedance Ltd. and/or its affiliates 及 DeerFlow Authors 所有，详见仓库根目录 `LICENSE`。
 
-### Core Frameworks
+---
 
-- **[LangChain](https://github.com/langchain-ai/langchain)**: A phenomenal framework that powers our LLM interactions and chains.
-- **[LangGraph](https://github.com/langchain-ai/langgraph)**: Enabling sophisticated multi-agent orchestration.
-- **[Next.js](https://nextjs.org/)**: A cutting-edge framework for building web applications.
+## 致谢
 
-### UI Libraries
-
-- **[Shadcn](https://ui.shadcn.com/)**: Minimalistic components that power our UI.
-- **[SToneX](https://github.com/stonexer)**: For his invaluable contribution to token-by-token visual effects.
-
-These outstanding projects form the backbone of DeerFlow and exemplify the transformative power of open source collaboration.
-
-### Special Thanks
-
-Finally, we want to express our heartfelt gratitude to the core authors of DeerFlow 1.0 and 2.0:
-
-- **[Daniel Walnut](https://github.com/hetaoBackend/)**
-- **[Henry Li](https://github.com/magiccube/)**
-
-Without their vision, passion and dedication, `DeerFlow` would not be what it is today.
+感谢 [deer-flow](https://github.com/bytedance/deer-flow) 原作者 [Daniel Walnut](https://github.com/hetaoBackend/)、[Henry Li](https://github.com/magiccube/) 及所有上游贡献者；
+本项目的 agent 运行时与网关来自上游 deer-flow 2.2.0。

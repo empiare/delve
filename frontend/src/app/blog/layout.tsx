@@ -4,6 +4,7 @@ import { Layout } from "nextra-theme-docs";
 
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
+import { DELVE_GITHUB_URL } from "@/components/landing/links";
 import { getBlogIndexData } from "@/core/blog";
 import { detectLocaleServer } from "@/core/i18n/server";
 import "nextra-theme-docs/style.css";
@@ -25,7 +26,7 @@ export default async function BlogLayout({ children }) {
       }
       pageMap={pageMap}
       sidebar={{ defaultOpen: true }}
-      docsRepositoryBase="https://github.com/bytedance/deer-flow/tree/main/frontend"
+      docsRepositoryBase={DELVE_GITHUB_URL}
       footer={<Footer />}
     >
       {children}

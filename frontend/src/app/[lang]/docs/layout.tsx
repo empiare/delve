@@ -9,6 +9,7 @@ import { DocsLanguageProvider } from "@/components/docs/docs-language-context";
 import { buildLocalizedDocsPageMap } from "@/components/docs/docs-page-map";
 import { Footer } from "@/components/landing/footer";
 import { Header } from "@/components/landing/header";
+import { DELVE_GITHUB_URL } from "@/components/landing/links";
 import { getLocaleByLang } from "@/core/i18n/locale";
 import { getI18n } from "@/core/i18n/server";
 import "nextra-theme-docs/style.css";
@@ -53,7 +54,7 @@ export default async function DocLayout({ children, params }) {
         // Search lives in the custom Header; Nextra's own mobile menu is never
         // shown, and a second instance would steal the Cmd/Ctrl+K shortcut.
         search={null}
-        docsRepositoryBase="https://github.com/bytedance/deer-flow/tree/main/frontend"
+        docsRepositoryBase={DELVE_GITHUB_URL}
         footer={<Footer className="mt-0" />}
         i18n={i18n}
         // ... Your additional layout options
